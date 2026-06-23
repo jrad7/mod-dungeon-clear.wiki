@@ -11,40 +11,22 @@ These events run automatically while Dungeon Clear is enabled. The bot navigates
 to the event location as part of its normal boss route, performs the event, and
 then continues the clear. No player input is required.
 
-## Event vocabulary
-
-Each event is an ordered list of typed steps. The common step types are:
-
-| Step | What it does |
-| --- | --- |
-| Move / Jump / Drop | Reposition the party, including off-mesh leaps and one-way vertical drops the navmesh cannot path |
-| Use object | Click a lever, altar, gong, door, or pylon |
-| Gossip | Talk to an NPC and select a dialog option |
-| Kill / engage | Seek out and kill a specific creature, or clear every hostile in an area |
-| Cast spell / use item | Fire a scripted quest spell or use a quest item (for example, summoning a boss) |
-| Wait | Hold for a spawn, an object state, or a fixed delay |
-| Escort | Protect a moving NPC along its scripted path |
-
-Events are marked **Required** (the run stalls for the player if the step cannot
-complete) or **Optional** (a step that cannot complete is skipped so the clear
-advances anyway). Faction-specific events run only for the relevant team.
-
 ## Supported dungeons
 
-### Deadmines (map 36)
+### Deadmines
 
 | Event | Description |
 | --- | --- |
 | Iron Clad Door (Defias Cannon) | Fires the Defias cannon to blast open the Iron Clad Door, opening the way to Captain Greenskin and Mr. Smite. |
 
-### Shadowfang Keep (map 33)
+### Shadowfang Keep
 
 | Event | Description |
 | --- | --- |
 | Free Ashcrombe (Alliance) | Pulls the courtyard lever, talks to Sorcerer Ashcrombe, and has him unlock the courtyard door. Alliance only. |
 | Free Adamant (Horde) | Pulls the courtyard lever, talks to Deathstalker Adamant, and has him unlock the courtyard door. Horde only. |
 
-### Wailing Caverns (map 43)
+### Wailing Caverns
 
 | Event | Description |
 | --- | --- |
@@ -52,7 +34,7 @@ advances anyway). Faction-specific events run only for the relevant team.
 | Drop down to the lower caverns | Drops the party through the narrow vertical hole behind Verdan into the water below to reach the final objective. |
 | Escort the Disciple of Naralex | Starts and protects the Disciple of Naralex along his full escort path, fighting off each ambush until he summons Mutanus the Devourer. |
 
-### Uldaman (map 70)
+### Uldaman
 
 | Event | Description |
 | --- | --- |
@@ -60,7 +42,7 @@ advances anyway). Faction-specific events run only for the relevant team.
 | Awaken the Stone Keepers | Clears the room, casts the awakening spell at the Altar of the Keepers, and kills the four Stone Keepers to open the temple door. |
 | Summon Archaedas | Casts the awakening spell at the Altar of Archaedas to summon the final boss. |
 
-### Temple of Atal'Hakkar / Sunken Temple (map 109)
+### Temple of Atal'Hakkar / Sunken Temple
 
 | Event | Description |
 | --- | --- |
@@ -72,39 +54,39 @@ advances anyway). Faction-specific events run only for the relevant team.
 | Weaver and Dreamscythe | Seeks and kills the two dragonkin mini-bosses. |
 | Atal'alarion | Completes the statue ritual and kills Atal'alarion. |
 
-### Razorfen Downs (map 129)
+### Razorfen Downs
 
 | Event | Description |
 | --- | --- |
 | Ring the Gong | Rings the gong once per wave to summon the staged adds and, after the third ring, Tuten'kash himself. |
 | Approach Tuten'kash | Closes the final gap to Tuten'kash's combat position so the party can engage him. |
 
-### Scarlet Monastery (map 189)
+### Scarlet Monastery
 
 | Event | Description |
 | --- | --- |
 | Clear the Cathedral | Clears the cathedral room before engaging Mograine and Whitemane, who call the whole room to their aid. |
 
-### Zul'Farrak (map 209)
+### Zul'Farrak
 
 | Event | Description |
 | --- | --- |
 | Temple (Executioner and Bly's Band) | Kills the Executioner, frees the caged trolls, holds at the ramp through the pyramid waves, kills Nekrum and Sezz'ziz, talks to the freed crew (Weegli and Bly), then fights Bly's band. |
 | Sacred Pool (Gahz'rilla) | Rings the gong to summon Gahz'rilla and kills him. |
 
-### Blackrock Depths (map 230)
+### Blackrock Depths
 
 | Event | Description |
 | --- | --- |
 | Ring of Law | Enters the sealed arena and fights the randomized summoned waves and boss until the forward gate opens. |
 
-### Scholomance (map 289)
+### Scholomance
 
 | Event | Description |
 | --- | --- |
 | Clear the room (Marduk and Vectus) | Clears the room, including the neutral students, before the Marduk and Vectus encounter. |
 
-### Stratholme (map 329)
+### Stratholme
 
 | Event | Description |
 | --- | --- |
@@ -114,7 +96,7 @@ advances anyway). Faction-specific events run only for the relevant team.
 | Ziggurat 3 acolytes (Maleki) | Clears the acolytes at the third ziggurat to unseal Maleki the Pallid. |
 | Slaughterhouse (Baron run) | Triggers the Baron's gauntlet, clears the mindless undead waves and the Black Guard Sentry, and opens the door to Baron Rivendare. |
 
-### Dire Maul (map 429)
+### Dire Maul
 
 | Event | Description |
 | --- | --- |
@@ -128,8 +110,8 @@ advances anyway). Faction-specific events run only for the relevant team.
 
 ## Notes
 
-This list reflects the events currently shipped in mod-dungeon-clear. The event
-framework is data-driven, so coverage continues to expand. Faction-specific and
-optional events behave as described above. If an event cannot complete (for
-example, a scripted NPC the party let die), required events stall the run for the
-player while optional events are skipped so the clear proceeds.
+This list reflects the events currently shipped in mod-dungeon-clear, and
+coverage continues to expand. Faction-specific events run only for the relevant
+side. If an event cannot complete (for example, a scripted NPC the party let
+die), the run either stalls for the player or skips the step and proceeds,
+depending on whether the event is required for progress.
