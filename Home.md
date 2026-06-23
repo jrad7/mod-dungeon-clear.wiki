@@ -8,6 +8,9 @@ then dive into the detail here.
 
 - **[Pull Modes](Pull-Modes)** — how Leeroy, Advanced, and Dynamic each work, and
   how to tune Dynamic for your realm.
+- **[Supported Dungeon Events](Supported-Dungeon-Events)** — every dungeon with
+  scripted event support (levers, gossip, escorts, gong waves, drops) and what
+  each event does.
 - **[Configuration](Configuration)** — the full `DungeonClear.*` option reference
   and the mod-playerbots settings that affect runs.
 - **[Companion Addon](Companion-Addon)** — install and full feature list of the
