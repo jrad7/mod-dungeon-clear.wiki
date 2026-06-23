@@ -1,4 +1,4 @@
-# Supported Dungeon Events
+# Scripted Dungeon Events
 
 mod-dungeon-clear drives tank bots through an entire dungeon on their own. Most
 of a dungeon is simple: walk the route, pull the packs, kill the bosses. But
