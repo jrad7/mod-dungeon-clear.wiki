@@ -210,6 +210,15 @@ are the clear.
 | Create a distraction and slay Lieutenant Drake | Bombs the five barrels and kills the summoned Lieutenant Drake. |
 | Free Thrall and escort him to freedom | One long escort that runs from freeing Thrall all the way to Epoch Hunter's death: every ambush, the Skarloc fight, the barn/church/inn waves, the mounted Tarren Mill ride, and the Epoch waves. |
 
+### Magisters' Terrace (map 585)
+
+| Event | Description |
+| --- | --- |
+| Selin Fireheart's guard packs | Takes the packs in front of Selin in a scripted order, from a camp outside his room rather than on his doorstep. |
+| Selin's chamber | Musters the party and closes it up before the walk-in, and keeps the fight inside the room instead of dragging back out through the Assembly Chamber Door. |
+| Clear the rotunda | Takes the packs between Vexallus and Priestess Delrissa in a scripted order, with hand-placed camps and approach arms, where the ordinary targeting picks fights the party cannot win. |
+| Priestess Delrissa | Quarantines the two Sunblade formations flanking her hall so they cannot join the fight. Her lackeys pick targets off their own distance table rather than off tank threat, so the fight will not stay where it was dragged and a camp alone cannot solve it. |
+
 ## Related behaviour, not on this page
 
 Scripted events are only one of the registries that shape a clear. The tank also
