@@ -17,3 +17,11 @@ then dive into the detail here.
   in-game panel.
 - **[How It Integrates](How-It-Integrates)** — how the module hooks a stock
   mod-playerbots with no source edits.
+
+## Testing
+
+- **[Test Runs](Test-Runs)** — the GM-only `.dc test` harness: a five-bot party
+  rolls, gears, teleports in and clears a dungeon on its own, with seeded
+  replays and batched campaigns.
+- **[Test Deck](Test-Deck)** — the web frontend for those runs, built to hand to
+  testers.
