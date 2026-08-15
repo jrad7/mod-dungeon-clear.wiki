@@ -11,10 +11,13 @@ mod-playerbots exposes no extension API, so the module reaches in two ways:
    into the engine's shared context registries on the first world tick (see
    `src/AiObjectContextAccess.h` and `src/DungeonClearModule.cpp`). The contexts
    are private statics in playerbots, reached via a private-access template.
-2. **Command + strategy.** It registers a `.dc` `CommandScript` and a login hook
-   that applies the consolidated `dungeon clear` strategy to bots present at
-   login. The only path that reaches a self-bot created mid-session is the
-   playerbots config (`NonCombatStrategies = "+dungeon clear"`).
+2. **Command + dungeon gate.** It registers a `.dc` `CommandScript`, plus a gate
+   that holds one invariant: a bot carries the `dungeon clear` (non-combat) and
+   `dungeon clear combat` (combat) strategies exactly while it is on a dungeon or
+   raid map. Login and map-change hooks drive it responsively; a throttled
+   world-tick sweep is the correctness net, and is what reaches self-bots created
+   mid-session and engines rebuilt by a reset. No playerbots config entry is
+   needed — see [Configuration](Configuration) for why adding one is harmful.
 
 ## The trade-off
 

@@ -60,10 +60,30 @@ The rest gate tracks playerbots' own eat/drink thresholds
 - `AiPlayerbot.SightDistance` (target scan)
 - `AiPlayerbot.FollowDistance`
 
-And, to enable chat keywords / follower behaviour for self-bots and bots created
-mid-session:
+## Do not put the DC strategies in playerbots.conf
 
-```
-AiPlayerbot.NonCombatStrategies          = "+dungeon clear"
-AiPlayerbot.RandomBotNonCombatStrategies = "+dungeon clear"
-```
+The module needs **no playerbots strategy configuration at all**. Its two
+strategies — `dungeon clear` (non-combat engine) and `dungeon clear combat`
+(combat engine) — are installed on a bot the moment it steps onto a dungeon or
+raid map and stripped again when it leaves. Three drivers keep that true: login,
+map change, and a throttled world-tick sweep. The sweep is what covers self-bots
+created in place and any group / talent / LFG change or `.playerbots reset` that
+rebuilt the engines mid-run.
+
+Older README versions asked you to add `AiPlayerbot.NonCombatStrategies =
+"+dungeon clear"` (plus the `RandomBot` twin). **That step is obsolete — delete
+it if you copied it.**
+
+> **Never add either strategy name to a playerbots strategy list** —
+> `AiPlayerbot.CombatStrategies`, `NonCombatStrategies`, their `RandomBot*`
+> twins — and never `co +dungeon clear` in chat. Both names live in one shared
+> registry that both engines consult, so a name in the wrong list instantiates
+> the strategy in the wrong engine. The DC non-combat relevance ladder sits above
+> the entire stock rotation band, so a bot carrying `dungeon clear` in its
+> **combat** engine follows and holds through every combat tick and never casts —
+> the "DPS just stands there" of
+> [issue #18](https://github.com/jrad7/mod-dungeon-clear/issues/18). Playerbots
+> stores the combat list per character GUID in `playerbots_db_store` and replays
+> it after every reset, so the bad entry outlives config fixes, relogs and
+> resets. The module strips such strays on every reconcile, but a config line
+> re-adds one on each rebuild.
