@@ -67,14 +67,9 @@ dungeon-clear behaviour when it enters a dungeon or raid and drops it on the way
 out. That covers bots created mid-session, and bots whose behaviour is reset
 part-way through a run, so **no `playerbots.conf` strategy setting is needed**.
 
-Older versions of the README asked you to add:
-
-```
-AiPlayerbot.NonCombatStrategies          = "+dungeon clear"
-AiPlayerbot.RandomBotNonCombatStrategies = "+dungeon clear"
-```
-
-Those lines are obsolete. Remove them if your config still has them.
+Older versions of the README asked you to add `+dungeon clear` to the
+`NonCombatStrategies` and `RandomBotNonCombatStrategies` settings. That step is
+obsolete — if your `playerbots.conf` still has it, take it out.
 
 > **Don't add `dungeon clear` or `dungeon clear combat` to any playerbots
 > strategy setting** — `CombatStrategies`, `NonCombatStrategies` or their
