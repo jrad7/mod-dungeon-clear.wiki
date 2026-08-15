@@ -60,30 +60,26 @@ The rest gate tracks playerbots' own eat/drink thresholds
 - `AiPlayerbot.SightDistance` (target scan)
 - `AiPlayerbot.FollowDistance`
 
-## Do not put the DC strategies in playerbots.conf
+## Playerbots strategy settings
 
-The module needs **no playerbots strategy configuration at all**. Its two
-strategies — `dungeon clear` (non-combat engine) and `dungeon clear combat`
-(combat engine) — are installed on a bot the moment it steps onto a dungeon or
-raid map and stripped again when it leaves. Three drivers keep that true: login,
-map change, and a throttled world-tick sweep. The sweep is what covers self-bots
-created in place and any group / talent / LFG change or `.playerbots reset` that
-rebuilt the engines mid-run.
+The module switches its own behaviour on and off for you: a bot picks up
+dungeon-clear behaviour when it enters a dungeon or raid and drops it on the way
+out. That covers bots created mid-session, and bots whose behaviour is reset
+part-way through a run, so **no `playerbots.conf` strategy setting is needed**.
 
-Older README versions asked you to add `AiPlayerbot.NonCombatStrategies =
-"+dungeon clear"` (plus the `RandomBot` twin). **That step is obsolete — delete
-it if you copied it.**
+Older versions of the README asked you to add:
 
-> **Never add either strategy name to a playerbots strategy list** —
-> `AiPlayerbot.CombatStrategies`, `NonCombatStrategies`, their `RandomBot*`
-> twins — and never `co +dungeon clear` in chat. Both names live in one shared
-> registry that both engines consult, so a name in the wrong list instantiates
-> the strategy in the wrong engine. The DC non-combat relevance ladder sits above
-> the entire stock rotation band, so a bot carrying `dungeon clear` in its
-> **combat** engine follows and holds through every combat tick and never casts —
-> the "DPS just stands there" of
-> [issue #18](https://github.com/jrad7/mod-dungeon-clear/issues/18). Playerbots
-> stores the combat list per character GUID in `playerbots_db_store` and replays
-> it after every reset, so the bad entry outlives config fixes, relogs and
-> resets. The module strips such strays on every reconcile, but a config line
-> re-adds one on each rebuild.
+```
+AiPlayerbot.NonCombatStrategies          = "+dungeon clear"
+AiPlayerbot.RandomBotNonCombatStrategies = "+dungeon clear"
+```
+
+Those lines are obsolete. Remove them if your config still has them.
+
+> **Don't add `dungeon clear` or `dungeon clear combat` to any playerbots
+> strategy setting** — `CombatStrategies`, `NonCombatStrategies` or their
+> `RandomBot` variants — and don't switch them on from chat with `co +` /
+> `nc +`. Applied by hand, they can end up on the wrong half of a bot's
+> behaviour, and the result is a bot that follows the tank but never attacks.
+> The choice is saved per character, so it outlasts a relog or a reset: current
+> builds clear it automatically, but a config line puts it straight back.
